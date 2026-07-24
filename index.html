@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أستاذ محمد غانم - مدرس التاريخ</title>
+    
+    <!-- خطوط عربية -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- أيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --royal: #0C1B33;
+            --royal-light: #1A2B4C;
+            --papyrus: #F5E6C8;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--papyrus);
+        }
+
+        /* تأثير ذهبي بسيط على النص */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #D4AF37, #F4D03F, #B8960C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* زر ذهبي */
+        .btn-gold {
+            background: linear-gradient(135deg, #D4AF37, #F4D03F);
+            color: #0C1B33;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4);
+        }
+
+        /* كارت ذهبي */
+        .card-gold {
+            border: 2px solid #D4AF37;
+            background: white;
+            transition: all 0.3s ease;
+        }
+        .card-gold:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(12, 27, 51, 0.15);
+        }
+
+        /* نبضة واتساب */
+        .whatsapp-pulse {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        /* سكروول سلس */
+        html { scroll-behavior: smooth; }
+
+        /* سكروول بار */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--royal); }
+        ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 4px; }
+    </style>
+</head>
+<body class="text-gray-800 overflow-x-hidden">
+
+    <!-- ====== شريط التنقل ====== -->
+    <nav class="fixed w-full z-50 bg-[#0C1B33]/95 backdrop-blur border-b border-[#D4AF37]/30">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <!-- اللوجو -->
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#D4AF37] to-[#F4D03F] flex items-center justify-center">
+                        <span class="text-[#0C1B33] font-bold text-lg">ح</span>
+                    </div>
+                    <div>
+                        <div class="text-[#D4AF37] font-bold text-sm leading-tight">أستاذ محمد غانم</div>
+                        <div class="text-[#D4AF37]/70 text-xs">مدرس التاريخ</div>
+                    </div>
+                </div>
+
+                <!-- القائمة (للديسكتوب) -->
+                <div class="hidden md:flex items-center gap-6">
+                    <a href="#home" class="text-gray-200 hover:text-[#D4AF37] text-sm transition">الرئيسية</a>
+                    <a href="#about" class="text-gray-200 hover:text-[#D4AF37] text-sm transition">عن الأستاذ</a>
+                    <a href="#features" class="text-gray-200 hover:text-[#D4AF37] text-sm transition">لماذا نحن؟</a>
+                    <a href="#courses" class="text-gray-200 hover:text-[#D4AF37] text-sm transition">الصفوف</a>
+                    <a href="#contact" class="text-gray-200 hover:text-[#D4AF37] text-sm transition">تواصل معنا</a>
+                </div>
+
+                <!-- زر الواتساب -->
+                <a href="https://wa.me/201063697156" target="_blank" class="hidden md:flex btn-gold px-4 py-2 rounded-full text-sm items-center gap-2">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>واتساب</span>
+                </a>
+
+                <!-- زر الموبايل -->
+                <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="md:hidden text-[#D4AF37] text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- قائمة الموبايل -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#0C1B33] border-t border-[#D4AF37]/20 p-4">
+            <a href="#home" class="block text-gray-200 py-2 border-b border-[#D4AF37]/10">الرئيسية</a>
+            <a href="#about" class="block text-gray-200 py-2 border-b border-[#D4AF37]/10">عن الأستاذ</a>
+            <a href="#features" class="block text-gray-200 py-2 border-b border-[#D4AF37]/10">لماذا نحن؟</a>
+            <a href="#courses" class="block text-gray-200 py-2 border-b border-[#D4AF37]/10">الصفوف</a>
+            <a href="#contact" class="block text-gray-200 py-2">تواصل معنا</a>
+            <a href="https://wa.me/201063697156" target="_blank" class="btn-gold block text-center mt-3 py-2 rounded-full">
+                <i class="fab fa-whatsapp ml-1"></i> تواصل واتساب
+            </a>
+        </div>
+    </nav>
+
+    <!-- ====== Hero ====== -->
+    <section id="home" class="min-h-screen flex items-center justify-center bg-[#0C1B33] relative overflow-hidden pt-16">
+        <!-- خلفية بسيطة -->
+        <div class="absolute inset-0 bg-gradient-to-b from-[#0C1B33] via-[#1A2B4C] to-[#0C1B33]"></div>
+        <div class="absolute top-20 left-10 text-[#D4AF37]/10 text-9xl">𓂀</div>
+        <div class="absolute bottom-20 right-10 text-[#D4AF37]/10 text-8xl">𓃻</div>
+
+        <div class="relative z-10 text-center px-4 max-w-3xl mx-auto">
+            <div class="inline-block bg-[#D4AF37]/10 border border-[#D4AF37]/30 rounded-full px-4 py-1 mb-6">
+                <span class="text-[#D4AF37] text-sm">خبرة وتميز في تدريس التاريخ</span>
+            </div>
+
+            <h1 class="text-4xl md:text-6xl font-black text-white mb-4 leading-tight">
+                رحلة عبر الزمن للاحتراف في<br>
+                <span class="text-gold-gradient">مادة التاريخ</span>
+            </h1>
+
+            <p class="text-xl text-gray-300 mb-2">مع الأستاذ <span class="text-[#D4AF37] font-bold">محمد غانم</span></p>
+            <p class="text-gray-400 mb-8 text-lg">افهم التاريخ.. متنساش المعلومة.. وحقق أعلى الدرجات.</p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="https://wa.me/201063697156" target="_blank" class="btn-gold px-8 py-4 rounded-full text-lg flex items-center justify-center gap-2">
+                    <i class="fab fa-whatsapp text-2xl"></i>
+                    <span>تواصل واتساب مباشرة</span>
+                </a>
+                <a href="tel:01063697156" class="border-2 border-[#D4AF37]/50 text-[#D4AF37] px-8 py-4 rounded-full text-lg hover:bg-[#D4AF37]/10 transition flex items-center justify-center gap-2">
+                    <i class="fas fa-phone"></i>
+                    <span>01063697156</span>
+                </a>
+            </div>
+
+            <div class="mt-12 flex justify-center gap-8 text-gray-400 text-sm">
+                <span><i class="fas fa-check text-[#D4AF37] ml-1"></i>شرح مبسط</span>
+                <span><i class="fas fa-check text-[#D4AF37] ml-1"></i>متابعة مستمرة</span>
+                <span><i class="fas fa-check text-[#D4AF37] ml-1"></i>أعلى الدرجات</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== عن الأستاذ ====== -->
+    <section id="about" class="py-20 bg-[#0C1B33]">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- الصورة -->
+                <div class="order-2 md:order-1">
+                    <div class="relative">
+                        <div class="absolute -inset-3 border-2 border-[#D4AF37]/30 rounded-2xl"></div>
+                        <div class="bg-gradient-to-br from-[#1A2B4C] to-[#0C1B33] rounded-xl p-8 text-center border border-[#D4AF37]/20">
+                            <div class="w-28 h-28 rounded-full bg-gradient-to-br from-[#D4AF37] to-[#F4D03F] flex items-center justify-center mx-auto mb-4 shadow-lg">
+                                <i class="fas fa-user-tie text-[#0C1B33] text-4xl"></i>
+                            </div>
+                            <h3 class="text-[#D4AF37] font-bold text-2xl">أستاذ محمد غانم</h3>
+                            <p class="text-gray-400 mt-1">مدرس أول تاريخ</p>
+                            <div class="mt-4 inline-block bg-[#D4AF37]/10 border border-[#D4AF37]/30 rounded-lg px-3 py-1 text-[#D4AF37] text-sm">
+                                +10 سنوات خبرة
+                            </div>
+                        </div>
+                        <div class="absolute -bottom-4 -left-4 bg-[#0C1B33] border-2 border-[#D4AF37] rounded-lg px-4 py-2">
+                            <div class="text-[#D4AF37] font-bold text-xl">1000+</div>
+                            <div class="text-gray-400 text-xs">طالب نجح</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- المحتوى -->
+                <div class="order-1 md:order-2 text-white">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="h-px flex-1 bg-gradient-to-l from-[#D4AF37] to-transparent"></div>
+                        <span class="text-[#D4AF37] font-bold text-sm">من نحن</span>
+                    </div>
+
+                    <h2 class="text-3xl md:text-4xl font-black mb-6">عن الأستاذ <span class="text-[#D4AF37]">محمد غانم</span></h2>
+
+                    <div class="space-y-4 text-gray-300 leading-relaxed">
+                        <p>
+                            أستاذ متخصص في تدريس مادة التاريخ للمرحلة الثانوية، يمتلك شغفاً بجعل التاريخ 
+                            <span class="text-[#D4AF37] font-bold">قصة مشوقة</span> بدلاً من حفظ تواريخ.
+                        </p>
+                        <p>
+                            منهجه يعتمد على <span class="text-[#D4AF37] font-bold">ربط الأحداث</span> وتحليل الأسباب والنتائج، 
+                            وتقديم المعلومة بأسلوب سلس يسهل استذكاره.
+                        </p>
+                    </div>
+
+                    <div class="mt-8 grid grid-cols-2 gap-4">
+                        <div class="flex items-center gap-3 bg-[#1A2B4C] border border-[#D4AF37]/20 rounded-lg p-3">
+                            <i class="fas fa-book-open text-[#D4AF37]"></i>
+                            <span class="text-sm text-gray-300">منهج مبسط</span>
+                        </div>
+                        <div class="flex items-center gap-3 bg-[#1A2B4C] border border-[#D4AF37]/20 rounded-lg p-3">
+                            <i class="fas fa-brain text-[#D4AF37]"></i>
+                            <span class="text-sm text-gray-300">فهم بدون حفظ</span>
+                        </div>
+                        <div class="flex items-center gap-3 bg-[#1A2B4C] border border-[#D4AF37]/20 rounded-lg p-3">
+                            <i class="fas fa-chart-line text-[#D4AF37]"></i>
+                            <span class="text-sm text-gray-300">نتائج مضمونة</span>
+                        </div>
+                        <div class="flex items-center gap-3 bg-[#1A2B4C] border border-[#D4AF37]/20 rounded-lg p-3">
+                            <i class="fas fa-users text-[#D4AF37]"></i>
+                            <span class="text-sm text-gray-300">متابعة فردية</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== لماذا نحن؟ ====== -->
+    <section id="features" class="py-20 bg-[#F5E6C8]">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-black text-[#0C1B33] mb-3">لماذا <span class="text-[#D4AF37]">أستاذ محمد غانم؟</span></h2>
+                <p class="text-gray-600">تجربة تعليمية فريدة تجمع بين الأصالة والحداثة</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- 1 -->
+                <div class="card-gold rounded-2xl p-6 text-center">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-[#D4AF37] to-[#F4D03F] flex items-center justify-center mx-auto mb-4 text-[#0C1B33] text-2xl">
+                        <i class="fas fa-feather-alt"></i>
+                    </div>
+                    <h3 class="font-bold text-[#0C1B33] text-lg mb-2">تبسيط المنهج وأسلوب القصة</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">التاريخ قصص مشوقة مترابطة تثبت في الذاكرة بسهولة.</p>
+                </div>
+
+                <!-- 2 -->
+                <div class="card-gold rounded-2xl p-6 text-center">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-[#D4AF37] to-[#F4D03F] flex items-center justify-center mx-auto mb-4 text-[#0C1B33] text-2xl">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <h3 class="font-bold text-[#0C1B33] text-lg mb-2">مراجعات واختبارات إلكترونية</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">اختبارات محاكية للامتحان مع تقييم فوري لأدائك.</p>
+                </div>
+
+                <!-- 3 -->
+                <div class="card-gold rounded-2xl p-6 text-center">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-[#D4AF37] to-[#F4D03F] flex items-center justify-center mx-auto mb-4 text-[#0C1B33] text-2xl">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <h3 class="font-bold text-[#0C1B33] text-lg mb-2">متابعة مع ولي الأمر</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">تقارير دورية عن تقدم الطالب وتواصل مباشر.</p>
+                </div>
+
+                <!-- 4 -->
+                <div class="card-gold rounded-2xl p-6 text-center">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-[#D4AF37] to-[#F4D03F] flex items-center justify-center mx-auto mb-4 text-[#0C1B33] text-2xl">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3 class="font-bold text-[#0C1B33] text-lg mb-2">حصص مسجلة للمراجعة</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">شاهد الحصص في أي وقت وأعد المراجعة كما تريد.</p>
+                </div>
+
+                <!-- 5 -->
+                <div class="card-gold rounded-2xl p-6 text-center">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-[#D4AF37] to-[#F4D03F] flex items-center justify-center mx-auto mb-4 text-[#0C1B33] text-2xl">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3 class="font-bold text-[#0C1B33] text-lg mb-2">ملخصات وخرائط ذهنية</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">ملخصات منظمة تربط الأحداث وتسهل المراجعة اللحظية.</p>
+                </div>
+
+                <!-- 6 -->
+                <div class="card-gold rounded-2xl p-6 text-center">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-[#D4AF37] to-[#F4D03F] flex items-center justify-center mx-auto mb-4 text-[#0C1B33] text-2xl">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3 class="font-bold text-[#0C1B33] text-lg mb-2">دعم على مدار اليوم</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">تواصل مفتوح للإجابة على استفساراتك في أي وقت.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== الصفوف الدراسية ====== -->
+    <section id="courses" class="py-20 bg-[#0C1B33]">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-black text-white mb-3">الصفوف <span class="text-[#D4AF37]">الدراسية</span></h2>
+                <p class="text-gray-400">نغطي جميع مراحل الثانوية العامة</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- أولى ثانوي -->
+                <div class="bg-[#1A2B4C] border-2 border-[#D4AF37]/30 rounded-2xl p-6 hover:border-[#D4AF37] transition-all hover:-translate-y-2">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-[#D4AF37] to-[#F4D03F] flex items-center justify-center text-[#0C1B33] font-bold text-2xl mx-auto mb-4">1</div>
+                    <h3 class="text-[#D4AF37] font-bold text-xl text-center mb-4">الصف الأول الثانوي</h3>
+                    <ul class="space-y-2 text-gray-300 text-sm mb-6">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#D4AF37] text-xs"></i> التاريخ القديم والوسيط</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#D4AF37] text-xs"></i> تاريخ مصر القديمة</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#D4AF37] text-xs"></i> الحضارات العالمية</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#D4AF37] text-xs"></i> خرائط ذهنية وملخصات</li>
+                    </ul>
+                    <a href="https://wa.me/201063697156?text=أريد%20التسجيل%20في%20أولى%20ثانوي" target="_blank" class="btn-gold block text-center py-3 rounded-xl">
+                        <i class="fab fa-whatsapp ml-1"></i> سجل الآن
+                    </a>
+                </div>
+
+                <!-- ثانية ثانوي -->
+                <div class="bg-[#1A2B4C] border-2 border-[#D4AF37]/30 rounded-2xl p-6 hover:border-[#D4AF37] transition-all hover:-translate-y-2">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-[#D4AF37] to-[#F4D03F] flex items-center justify-center text-[#0C1B33] font-bold text-2xl mx-auto mb-4">2</div>
+                    <h3 class="text-[#D4AF37] font-bold text-xl text-center mb-4">الصف الثاني الثانوي</h3>
+                    <ul class="space-y-2 text-gray-300 text-sm mb-6">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#D4AF37] text-xs"></i> تاريخ مصر الحديث والمعاصر</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#D4AF37] text-xs"></i> الثورة الفرنسية والنابوليونية</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#D4AF37] text-xs"></i> الثورات الليبرالية في أوروبا</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#D4AF37] text-xs"></i> تدريبات بنظام البوكليت</li>
+                    </ul>
+                    <a href="https://wa.me/201063697156?text=أريد%20التسجيل%20في%20ثانية%20ثانوي" target="_blank" class="btn-gold block text-center py-3 rounded-xl">
+                        <i class="fab fa-whatsapp ml-1"></i> سجل الآن
+                    </a>
+                </div>
+
+                <!-- ثالثة ثانوي -->
+                <div class="bg-[#1A2B4C] border-2 border-[#D4AF37]/30 rounded-2xl p-6 hover:border-[#D4AF37] transition-all hover:-translate-y-2">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-[#D4AF37] to-[#F4D03F] flex items-center justify-center text-[#0C1B33] font-bold text-2xl mx-auto mb-4">3</div>
+                    <h3 class="text-[#D4AF37] font-bold text-xl text-center mb-4">الصف الثالث الثانوي</h3>
+                    <ul class="space-y-2 text-gray-300 text-sm mb-6">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#D4AF37] text-xs"></i> التاريخ المعاصر والحرب العالمية</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#D4AF37] text-xs"></i> الصراع على الشرق الأوسط</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#D4AF37] text-xs"></i> العلاقات الدولية المعاصرة</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-[#D4AF37] text-xs"></i> مراجعة نهائية شاملة</li>
+                    </ul>
+                    <a href="https://wa.me/201063697156?text=أريد%20التسجيل%20في%20ثالثة%20ثانوي" target="_blank" class="btn-gold block text-center py-3 rounded-xl">
+                        <i class="fab fa-whatsapp ml-1"></i> سجل الآن
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== تواصل معنا ====== -->
+    <section id="contact" class="py-20 bg-[#F5E6C8]">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-black text-[#0C1B33] mb-4">تواصل <span class="text-[#D4AF37]">معنا</span></h2>
+            <p class="text-gray-600 mb-10">انضم إلى رحلتك التعليمية الآن</p>
+
+            <div class="bg-[#0C1B33] rounded-3xl p-8 md:p-12 relative overflow-hidden">
+                <div class="absolute top-4 left-4 text-[#D4AF37]/10 text-6xl">𓂀</div>
+                
+                <div class="relative z-10">
+                    <div class="w-20 h-20 rounded-full bg-gradient-to-br from-[#D4AF37] to-[#F4D03F] flex items-center justify-center mx-auto mb-6">
+                        <i class="fab fa-whatsapp text-[#0C1B33] text-4xl"></i>
+                    </div>
+
+                    <h3 class="text-white font-bold text-2xl mb-2">تواصل عبر الواتساب</h3>
+                    <p class="text-gray-400 mb-6">اضغط على الزر للتواصل المباشر والحصول على التفاصيل</p>
+
+                    <a href="tel:01063697156" class="text-[#D4AF37] font-bold text-2xl block mb-6 hover:underline">01063697156</a>
+
+                    <a href="https://wa.me/201063697156" target="_blank" class="btn-gold inline-flex items-center gap-2 px-10 py-4 rounded-full text-xl">
+                        <i class="fab fa-whatsapp text-2xl"></i>
+                        <span>تواصل واتساب مباشرة</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- طرق تواصل سريعة -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8">
+                <a href="tel:01063697156" class="bg-white border border-[#D4AF37]/20 rounded-xl p-4 flex items-center gap-3 hover:border-[#D4AF37] transition">
+                    <i class="fas fa-phone text-[#D4AF37] text-xl"></i>
+                    <div class="text-right">
+                        <div class="font-bold text-[#0C1B33] text-sm">اتصال مباشر</div>
+                        <div class="text-gray-500 text-xs">01063697156</div>
+                    </div>
+                </a>
+                <a href="https://wa.me/201063697156" target="_blank" class="bg-white border border-[#D4AF37]/20 rounded-xl p-4 flex items-center gap-3 hover:border-[#D4AF37] transition">
+                    <i class="fab fa-whatsapp text-green-600 text-xl"></i>
+                    <div class="text-right">
+                        <div class="font-bold text-[#0C1B33] text-sm">واتساب</div>
+                        <div class="text-gray-500 text-xs">راسلنا الآن</div>
+                    </div>
+                </a>
+                <div class="bg-white border border-[#D4AF37]/20 rounded-xl p-4 flex items-center gap-3">
+                    <i class="fas fa-map-marker-alt text-[#D4AF37] text-xl"></i>
+                    <div class="text-right">
+                        <div class="font-bold text-[#0C1B33] text-sm">الموقع</div>
+                        <div class="text-gray-500 text-xs">مصر - متاح أونلاين</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== Footer ====== -->
+    <footer class="bg-[#0C1B33] border-t border-[#D4AF37]/20 py-10">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <div class="flex items-center justify-center gap-2 mb-4">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#D4AF37] to-[#F4D03F] flex items-center justify-center">
+                    <span class="text-[#0C1B33] font-bold">ح</span>
+                </div>
+                <div class="text-[#D4AF37] font-bold text-lg">أستاذ محمد غانم</div>
+            </div>
+            <p class="text-gray-400 text-sm mb-4">مدرس التاريخ - نصنع الفرق من الحفظ إلى الفهم</p>
+            <div class="flex justify-center gap-4 text-gray-400 text-sm">
+                <a href="#home" class="hover:text-[#D4AF37] transition">الرئيسية</a>
+                <a href="#about" class="hover:text-[#D4AF37] transition">عن الأستاذ</a>
+                <a href="#features" class="hover:text-[#D4AF37] transition">لماذا نحن</a>
+                <a href="#courses" class="hover:text-[#D4AF37] transition">الصفوف</a>
+                <a href="#contact" class="hover:text-[#D4AF37] transition">تواصل معنا</a>
+            </div>
+            <div class="mt-6 text-gray-500 text-xs">
+                جميع الحقوق محفوظة &copy; 2026 أستاذ محمد غانم
+            </div>
+        </div>
+    </footer>
+
+    <!-- زر واتساب عائم -->
+    <a href="https://wa.me/201063697156" target="_blank" class="fixed bottom-6 left-6 z-50 w-14 h-14 bg-green-500 rounded-full flex items-center justify-center shadow-2xl whatsapp-pulse hover:scale-110 transition-transform">
+        <i class="fab fa-whatsapp text-white text-2xl"></i>
+    </a>
+
+</body>
+</html>
